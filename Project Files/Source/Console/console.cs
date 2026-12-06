@@ -29545,8 +29545,6 @@ namespace Thetis
                         if (_rx1_dsp_mode != DSPMode.DIGU && _rx1_dsp_mode != DSPMode.DIGU)
                         {
                             lblMicVal.Text = "A " + ptbMic.Value.ToString() + " dB";
-                            SetupForm.VACTXGain = ptbMic.Value;
-                            vac_tx_gain = ptbMic.Value;
                         }
                     }
                     else
@@ -29554,8 +29552,6 @@ namespace Thetis
                         if (_rx2_dsp_mode != DSPMode.DIGU && _rx2_dsp_mode != DSPMode.DIGL)
                         {
                             lblMicVal.Text = "B " + ptbMic.Value.ToString() + " dB";
-                            SetupForm.VAC2TXGain = ptbMic.Value;
-                            vac2_tx_gain = ptbMic.Value;
                         }
                     }
                 }
@@ -35528,11 +35524,6 @@ namespace Thetis
                 lblModeBigLabel.Text = radiobut;
             }
 
-            if (HardwareSpecific.Model == HPSDRModel.HERMESLITE &&
-                cmaster.GetCMAstate() == 0)                         // MI0BOT:  For HL2 Audio control is based on VFO and Mode - correct label
-            {
-                ptbMic_Scroll(sender, e);
-            }
 
             lSBToolStripMenuItem.Checked = radModeLSB.Checked;
             uSBToolStripMenuItem.Checked = radModeUSB.Checked;
@@ -39093,11 +39084,6 @@ namespace Thetis
             //setRX2ModeLabels(radiobut); //MW0LGE_21j
             setSmallRX2ModeFilterLabels();
 
-            if (HardwareSpecific.Model == HPSDRModel.HERMESLITE &&
-                cmaster.GetCMAstate() == 0)                         // MI0BOT:  For HL2 Audio control is based on VFO and Mode - correct label
-            {
-                ptbMic_Scroll(sender, e);
-            }
 
             lSBToolStripMenuItem1.Checked = radRX2ModeLSB.Checked;
             uSBToolStripMenuItem1.Checked = radRX2ModeUSB.Checked;
@@ -40645,14 +40631,6 @@ namespace Thetis
                     chkVACStereo.Checked = vac_stereo;
                 }
 
-                if (HardwareSpecific.Model == HPSDRModel.HERMESLITE &&
-                    cmaster.GetCMAstate() == 0)                         // MI0BOT:  For HL2 Audio control is based on VFO and Mode
-                {
-                    bool scroll = ptbMic.Value == vac_tx_gain;          // if the same, no scroll event will occur when ptbMic value set, so force one if needed
-                    ptbMic.Value = vac_tx_gain;
-
-                    if (scroll) ptbMic_Scroll(sender, e);
-                }
             }
             else
             {
@@ -40744,14 +40722,6 @@ namespace Thetis
                         chkVACStereo.Checked = vac2_stereo;
                     }
 
-                    if (HardwareSpecific.Model == HPSDRModel.HERMESLITE &&
-                        cmaster.GetCMAstate() == 0)                         // MI0BOT:  For HL2 Audio control is based on VFO and Mode
-                    {
-                        bool scroll = ptbMic.Value == vac2_tx_gain;         // if the same, no scroll event will occur when ptbMic value set, so force one if needed
-                        ptbMic.Value = vac2_tx_gain;
-
-                        if (scroll) ptbMic_Scroll(sender, e);
-                    }
                 }
             }
             else // button is unchecked
